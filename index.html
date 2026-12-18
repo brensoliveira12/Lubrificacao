@@ -38,7 +38,7 @@ h2{font-size:20px;margin:28px 0 10px}
 .pt{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px 14px}
 .pt .nm{grid-column:1/-1;font-weight:800;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pt small{display:block;color:var(--mut);font-size:13px}
-.chips{display:flex;gap:8px;padding-bottom:6px}.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 14px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dr h3 a{color:inherit}.up{margin:0 0 4px;color:var(--mut)}.up a{color:inherit;font-weight:700}.grp{margin:22px 0 10px;font-size:18px}.lab.all{border-color:#c62828}.lab.all .qr{background:#101418}
+.chipw{display:flex;align-items:center;gap:6px;margin:0 -4px}.chips{display:flex;gap:8px;padding:2px 4px 8px;flex:1;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:thin;cursor:grab;-webkit-overflow-scrolling:touch}.chips.drag{cursor:grabbing;user-select:none}.chips.drag a{pointer-events:none}.ca{flex:none;min-height:44px;width:44px;padding:0;border-radius:50%;font-size:26px;line-height:1;background:var(--card);color:var(--ink);border:1px solid var(--line)}.ca:disabled{opacity:.3;cursor:default}.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px 14px;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}.chips a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.dr h3 a{color:inherit}.up{margin:0 0 4px;color:var(--mut)}.up a{color:inherit;font-weight:700}.grp{margin:22px 0 10px;font-size:18px}.lab.all{border-color:#c62828}.lab.all .qr{background:#101418}
 .mut{color:var(--mut)}.obs{white-space:pre-line}
 details{border-radius:12px}summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:10px 14px;font-weight:800}summary::-webkit-details-marker{display:none}summary span{display:grid}summary small{color:var(--mut);font-weight:700;flex:none}summary::after{content:'▾';flex:none;transition:transform .15s}details:not([open])>summary::after{transform:rotate(-90deg)}
 .lv1{background:var(--y);color:var(--yi);margin:12px 0}.lv1>summary small{color:var(--yi)}.lv1>summary{font-size:18px}
@@ -172,13 +172,23 @@ function ficha(e,sel){const ds=sel?[sel]:e.subs;
 $('v-eq').innerHTML=`<p class="tag">${esc(sel?sel.tag:e.tag)}</p><h1>${esc(sel?sel.nome:e.nome)}</h1>${sel?`<p class="up">Parte de <a href="#${e.h}">${esc(e.nome)}</a> · ${esc(e.tag)}</p>`:''}
 <div class="meta"><div><small>Linha</small><b>${esc(e.linha)}</b></div><div><small>Área</small><b>${esc(e.area)}</b></div><div><small>Criticidade</small><b><span class="abc">${esc(e.abc)}</span></b></div><div><small>Pontos de lubrificação</small><b>${cnt(ds)}</b></div></div>
 <h2>Local de instalação</h2>
-<div class="chips scroll"><a href="#${e.h}" class="${sel?'':'on'}">Todos os locais</a>${e.subs.map(d=>`<a href="#${d.k}" class="${sel===d?'on':''}">${esc(d.nome)}</a>`).join('')}</div>
+<div class="chipw"><button type="button" class="ca" id="ca-l" aria-label="Locais anteriores">‹</button><div class="chips scroll" id="chips"><a href="#${e.h}" class="${sel?'':'on'}">Todos os locais</a>${e.subs.map(d=>`<a href="#${d.k}" class="${sel===d?'on':''}">${esc(d.nome)}</a>`).join('')}</div><button type="button" class="ca" id="ca-r" aria-label="Próximos locais">›</button></div>
 ${ds.map(d=>`<div class="dr">${sel?'':`<span class="tag">${esc(d.tag)}</span><h3><a href="#${d.k}">${esc(d.nome)}</a></h3>`}${d.pts.length?d.pts.map(ptH).join(''):'<p class="miss">Nenhum plano de lubrificação (LUBR01) encontrado no SAP para este local.</p>'}</div>`).join('')}
 
 <div class="bar"><button class="alt" id="b-an">Registrar anomalia ${sel?'neste local':'neste equipamento'}</button></div>`;
-$('b-an').onclick=()=>{location.hash='anomalia-'+(sel?sel.k:e.h)}}
+$('b-an').onclick=()=>{location.hash='anomalia-'+(sel?sel.k:e.h)};chipsUI()}
 function form(e,sel){cur=e;$('f-tag').textContent=e.tag+' · '+e.nome;$('f-sub').innerHTML=`<option value="${esc(e.tag)}">Equipamento em geral</option>`+e.subs.map(d=>`<option value="${esc(d.k)}" ${sel===d?'selected':''}>${esc(d.nome)}</option>`).join('');try{$('f-nome').value=localStorage.getItem(KEY+'-nome')||''}catch(x){}}
 function anoms(){const a=load().length?load():mem;$('anlist').innerHTML=a.length?a.slice().reverse().map(x=>`<div class="an"><span class="pill ${x.pri==='alta'?'alta':''}">Urgência ${esc(x.pri)}</span> <span class="tag">${esc(x.data)}</span><h3 style="margin:6px 0 2px">${esc(x.tipo)}</h3><div class="tag">${esc(x.sub)} · ${esc(x.eq)}</div><p style="margin:6px 0">${esc(x.desc)}</p><small class="note">Registrado por ${esc(x.nome)} (${esc(x.equipe)})</small>${x.foto?`<img alt="Foto da anomalia" src="${esc(x.foto)}">`:''}</div>`).join(''):'<p>Nenhuma anomalia registrada ainda. Abra um equipamento e toque em "Registrar anomalia".</p>'}
+function chipsUI(){const c=$('chips');if(!c)return;const L=$('ca-l'),R=$('ca-r');
+ const st=()=>{L.disabled=c.scrollLeft<4;R.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4;L.hidden=R.hidden=c.scrollWidth<=c.clientWidth+4};
+ L.onclick=()=>c.scrollBy({left:-c.clientWidth*.8,behavior:'smooth'});R.onclick=()=>c.scrollBy({left:c.clientWidth*.8,behavior:'smooth'});
+ c.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);
+ c.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&c.scrollWidth>c.clientWidth){c.scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false});
+ let dn=null,moved=false;c.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse')return;dn={x:ev.clientX,l:c.scrollLeft};moved=false});
+ addEventListener('pointermove',ev=>{if(!dn)return;const dx=ev.clientX-dn.x;if(Math.abs(dx)>5){moved=true;c.scrollLeft=dn.l-dx;c.classList.add('drag')}});
+ addEventListener('pointerup',()=>{dn=null;setTimeout(()=>c.classList.remove('drag'),0)});
+ c.addEventListener('click',ev=>{if(moved){ev.preventDefault();moved=false}},true);
+ {const o=c.querySelector('a.on');if(o&&o.offsetLeft+o.offsetWidth>c.clientWidth)c.scrollLeft=o.offsetLeft-c.clientWidth/2+o.offsetWidth/2}st()}
 const find=h=>{for(const e of EQ){if(e.h===h)return [e,null];const d=e.subs.find(x=>x.k===h);if(d)return [e,d]}return [null,null]};
 function show(){let h=location.hash.slice(1)||'inicio',v=h,e=null,sel=null;
  if(h.startsWith('anomalia-')){[e,sel]=find(h.slice(9));v=e?'form':'inicio'}
