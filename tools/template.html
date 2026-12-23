@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LubriScan</title>
 <meta name="claude:search" content="LubriScan. Protótipo de aplicativo móvel de lubrificação industrial. Ao ler o QR code de um equipamento, o colaborador vê os pontos de lubrificação, lubrificante, quantidade, frequência e método, e pode registrar uma anomalia com foto. Inclui lista de anomalias e etiquetas com QR code para imprimir.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -17,8 +17,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--y);color:var(--yi);padding:14px 16px}
-header .in,main{max-width:760px;margin:0 auto}
+header{background:var(--y);color:var(--yi);padding:14px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));padding-top:max(14px,env(safe-area-inset-top))}
+header .in,main{max-width:880px;margin:0 auto}
 header .in{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
 header b{font-size:18px;font-weight:800}
 nav{display:flex;gap:6px;flex-wrap:wrap}
@@ -46,7 +46,7 @@ details{border-radius:12px}summary{cursor:pointer;list-style:none;display:flex;j
 .eqs{padding:0 8px}.lv3{background:var(--card);margin:6px 0}.lv3>summary{font-weight:600}.lv3 summary small.tag{font-size:13px}
 #lista .lv3 a{display:flex;flex-direction:column;margin:0;border-radius:0;border-top:1px solid var(--line);padding:12px 16px;background:none;font-weight:700}#lista .lv3 a.all{flex-direction:row;justify-content:space-between;color:#c62828}#lista .lv3 a small{font-weight:600}
 @media(prefers-reduced-motion:reduce){summary::after{transition:none}}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
 .tile{display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:110px;padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none}
 .tile b{font-size:18px;line-height:1.2;display:block}.ttag{display:inline-block;font-weight:800;font-size:14px;background:var(--y);color:var(--yi);border-radius:6px;padding:2px 8px;margin-bottom:8px;overflow-wrap:anywhere}.tile.all .ttag{background:var(--y)}.tile small{color:var(--mut);font-weight:600}.tile:hover{border-color:var(--ink)}
 .tile.all{background:var(--ink);color:var(--bg)}.tile.all small{color:var(--bg);opacity:.8}
@@ -56,6 +56,29 @@ details{border-radius:12px}summary{cursor:pointer;list-style:none;display:flex;j
 .lab{position:relative}.lab .pick{position:absolute;top:8px;left:8px;width:26px;height:26px;accent-color:#101418}
 html,body{overflow-x:hidden;max-width:100%;overscroll-behavior-x:none}html{touch-action:pan-y pinch-zoom}.scroll,.chips{touch-action:pan-x pan-y;overscroll-behavior-x:contain}
 h1,h2,h3,b,.tag,.ttag,.tile,summary span,figcaption span,.pt span{overflow-wrap:anywhere}select,input,textarea,img,svg{max-width:100%}
+
+/* ---- responsivo ---- */
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.fbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0;border:2px dashed var(--line);border-radius:10px;font-weight:700;cursor:pointer;background:var(--card)}.vh:focus-visible+.fbtn{outline:3px solid #2e6fd8}
+.pt .lub{grid-column:1/-1}.pt .lub b{display:inline;padding:1px 6px;line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.pt .nm{align-items:flex-start}.pt .nm .pill{flex:none}
+main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+@media(pointer:coarse){.ca{display:none}.chipw{margin:0}}
+@media(min-width:900px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.labs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){
+ header{padding-top:max(10px,env(safe-area-inset-top));padding-bottom:10px}
+ header b{font-size:20px}
+ header nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--y);box-shadow:0 -2px 10px rgba(0,0,0,.12);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ header nav a{justify-content:center;text-align:center;font-size:13px;padding:8px 4px;min-height:48px}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+ .bar{bottom:calc(64px + env(safe-area-inset-bottom))}
+ main{padding-top:14px;padding-bottom:24px}
+ h1{font-size:clamp(26px,8vw,32px)}
+ .meta{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.meta div{padding:8px 10px}
+ .pt{padding:12px;gap:8px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .tile{min-height:0;padding:14px}
+ .tiles{gap:10px}
+ .labs{grid-template-columns:minmax(0,1fr)}.lab svg{width:min(190px,60vw);height:auto}
+}
 .pt .tk{grid-column:1/-1}.pt .nm small{font-weight:600}.miss{color:var(--red);font-weight:700}
 .pt .lub b{background:var(--y);color:var(--yi);padding:0 6px;border-radius:4px}
 button,.btn{font:inherit;font-weight:800;border:0;border-radius:10px;min-height:48px;padding:12px 18px;cursor:pointer;background:var(--ink);color:var(--bg);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
@@ -90,7 +113,7 @@ textarea{min-height:110px}
 <section id="v-inicio">
 <h1>Equipamentos</h1>
 <p>Leia o QR code da máquina ou navegue por linha, área e equipamento.</p>
-<input id="busca" type="search" placeholder="Buscar equipamento ou local por tag ou nome" aria-label="Buscar por tag ou nome">
+<input id="busca" type="search" placeholder="Buscar por tag ou nome" aria-label="Buscar por tag ou nome">
 <nav class="crumb" id="crumb" aria-label="Caminho"></nav>
 <h2 id="lvl"></h2>
 <div class="tiles" id="lista"></div>
@@ -110,7 +133,7 @@ textarea{min-height:110px}
 <label for="f-desc">Descrição</label>
 <textarea id="f-desc" required placeholder="O que você viu? Ex.: graxa escorrendo pelo mancal do lado acoplado"></textarea>
 <label for="f-foto">Foto (opcional)</label>
-<input id="f-foto" type="file" accept="image/*" capture="environment">
+<input id="f-foto" class="vh" type="file" accept="image/*" capture="environment"><label for="f-foto" class="fbtn" id="f-foto-l">📷 Tirar foto ou escolher imagem</label>
 <label for="f-nome">Seu nome</label>
 <input id="f-nome" required autocomplete="name">
 <label for="f-equipe">Sua equipe</label>
@@ -196,14 +219,15 @@ function show(){let h=location.hash.slice(1)||'inicio',v=h,e=null,sel=null;
  else if(!['inicio','anomalias','etiquetas'].includes(h)){[e,sel]=find(h);v=e?'eq':'inicio'}
  if(h==='inicio')nav='';
  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+v;
- for(const a of document.querySelectorAll('header nav a'))a.classList.toggle('on',a.dataset.v===v);
+ for(const a of document.querySelectorAll('header nav a'))a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='inicio'&&(v==='eq'||v==='form')));
  if(v==='eq')ficha(e,sel);if(v==='form')form(e,sel);if(v==='anomalias')anoms();if(v==='inicio')lista($('busca').value);window.scrollTo(0,0)}
+$('f-foto').onchange=ev=>{const f=ev.target.files[0];$('f-foto-l').textContent=f?'✓ '+f.name:'📷 Tirar foto ou escolher imagem'};
 $('busca').oninput=ev=>lista(ev.target.value);
 const shrink=f=>new Promise(r=>{if(!f)return r('');const i=new Image(),u=URL.createObjectURL(f);i.onload=()=>{const k=Math.min(1,480/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);r(c.toDataURL('image/jpeg',.7))};i.onerror=()=>r('');i.src=u});
 $('form').onsubmit=async ev=>{ev.preventDefault();const s=$('f-sub');
  const x={eq:cur.tag,sub:s.options[s.selectedIndex].text,tipo:$('f-tipo').value,pri:$('f-pri').value,desc:$('f-desc').value.trim(),nome:$('f-nome').value.trim(),equipe:$('f-equipe').value,data:new Date().toLocaleString('pt-BR'),foto:await shrink($('f-foto').files[0])};
  mem=load().length?load():mem;mem.push(x);save(mem);try{localStorage.setItem(KEY+'-nome',x.nome)}catch(e){}
- $('form').reset();location.hash='anomalias';
+ $('form').reset();$('f-foto-l').textContent='📷 Tirar foto ou escolher imagem';location.hash='anomalias';
  setTimeout(()=>{$('anlist').insertAdjacentHTML('beforebegin','<div class="ok" id="okmsg"><b>Anomalia registrada.</b> A equipe de lubrificação foi avisada (simulação no protótipo).</div>');setTimeout(()=>$('okmsg')?.remove(),6000)},0)};
 addEventListener('hashchange',show);show();
 const PCSS=/*PRINTCSS*/"";
