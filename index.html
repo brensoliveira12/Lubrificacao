@@ -59,6 +59,7 @@ h1,h2,h3,b,.tag,.ttag,.tile,summary span,figcaption span,.pt span{overflow-wrap:
 
 /* ---- responsivo ---- */
 .vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.fbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0;border:2px dashed var(--line);border-radius:10px;font-weight:700;cursor:pointer;background:var(--card)}.vh:focus-visible+.fbtn{outline:3px solid #2e6fd8}
+.back{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:8px 14px 8px 10px;margin:0 0 6px -4px;border-radius:22px;font-weight:800;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line)}.back:hover{border-color:var(--ink)}
 .pt .lub{grid-column:1/-1}.pt .lub b{display:inline;padding:1px 6px;line-height:1.7;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pt .nm{align-items:flex-start}.pt .nm .pill{flex:none}
 main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
@@ -110,6 +111,7 @@ textarea{min-height:110px}
 <header><div class="in"><b>LubriScan</b>
 <nav><a href="#inicio" data-v="inicio">Equipamentos</a><a href="#anomalias" data-v="anomalias">Anomalias</a><a href="#etiquetas" data-v="etiquetas">Etiquetas QR</a></nav></div></header>
 <main>
+<a id="b-back" class="back" href="#inicio" hidden>‹ Voltar</a>
 <section id="v-inicio">
 <h1>Equipamentos</h1>
 <p>Leia o QR code da máquina ou navegue por linha, área e equipamento.</p>
@@ -222,6 +224,12 @@ function show(){let h=location.hash.slice(1)||'inicio',v=h,e=null,sel=null;
  if(h==='inicio')nav='';
  for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!=='v-'+v;
  for(const a of document.querySelectorAll('header nav a'))a.classList.toggle('on',a.dataset.v===v||(a.dataset.v==='inicio'&&(v==='eq'||v==='form')));
+ {let up='';const aS=x=>'a-'+slug(lin(x))+'--'+slug(are(x));
+  if(v==='form')up=sel?sel.k:e.h;
+  else if(v==='eq')up='q-'+e.h;
+  else if(v==='anomalias'||v==='etiquetas')up='inicio';
+  else if(v==='inicio'&&nav){if(nav.startsWith('q-')){const x=EQ.find(z=>z.h===nav.slice(2));up=x?aS(x):'inicio'}else if(nav.startsWith('a-')){up='l-'+nav.slice(2).split('--')[0]}else up='inicio'}
+  const b=$('b-back');b.hidden=!up;if(up)b.href='#'+up}
  if(v==='eq')ficha(e,sel);if(v==='form')form(e,sel);if(v==='anomalias')anoms();if(v==='inicio')lista($('busca').value);window.scrollTo(0,0)}
 $('f-foto').onchange=ev=>{const f=ev.target.files[0];$('f-foto-l').textContent=f?'✓ '+f.name:'📷 Tirar foto ou escolher imagem'};
 $('busca').oninput=ev=>lista(ev.target.value);
