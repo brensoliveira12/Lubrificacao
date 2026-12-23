@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lubrificação PB1</title>
-<meta name="claude:search" content="Protótipo de aplicativo móvel de lubrificação industrial. Ao ler o QR code de um equipamento, o colaborador vê os pontos de lubrificação, lubrificante, quantidade, frequência e método, e pode registrar uma anomalia com foto. Inclui lista de anomalias e etiquetas com QR code para imprimir.">
+<title>LubriScan</title>
+<meta name="claude:search" content="LubriScan. Protótipo de aplicativo móvel de lubrificação industrial. Ao ler o QR code de um equipamento, o colaborador vê os pontos de lubrificação, lubrificante, quantidade, frequência e método, e pode registrar uma anomalia com foto. Inclui lista de anomalias e etiquetas com QR code para imprimir.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#ffd84a">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -84,7 +84,7 @@ textarea{min-height:110px}
 </style>
 </head>
 <body>
-<header><div class="in"><b>Lubrificação PB1</b>
+<header><div class="in"><b>LubriScan</b>
 <nav><a href="#inicio" data-v="inicio">Equipamentos</a><a href="#anomalias" data-v="anomalias">Anomalias</a><a href="#etiquetas" data-v="etiquetas">Etiquetas QR</a></nav></div></header>
 <main>
 <section id="v-inicio">
@@ -212,7 +212,7 @@ const upd=()=>{const a=labs(),n=a.filter(l=>l.querySelector('.pick').checked).le
 for(const l of labs()){const c=document.createElement('input');c.type='checkbox';c.className='pick';c.checked=true;c.setAttribute('aria-label','Imprimir esta etiqueta');c.onchange=upd;l.prepend(c)}
 $('selall').onchange=ev=>{for(const l of labs())l.querySelector('.pick').checked=ev.target.checked;upd()};upd();
 const printDoc=()=>{const items=labs().filter(l=>l.querySelector('.pick').checked).map(l=>{const k=l.cloneNode(true);k.querySelector('.pick').remove();k.querySelector('small')?.remove();return `<div class="pl ${l.classList.contains('all')?'all':''}"><div class="hd">LUBRIFICAÇÃO</div>${k.querySelector('.qr').innerHTML}${k.querySelector('figcaption').outerHTML}<div class="ft">Aponte a câmera do celular</div></div>`}).join('');
- return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas QR - Lubrificação PB1</title><style>${PCSS}</style></head><body><div class="sheet">${items}</div><script>addEventListener('load',()=>setTimeout(()=>print(),300))<\/script></body></html>`};
+ return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Etiquetas QR - LubriScan</title><style>${PCSS}</style></head><body><div class="sheet">${items}</div><script>addEventListener('load',()=>setTimeout(()=>print(),300))<\/script></body></html>`};
 if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude\.ai|claudeusercontent/.test(location.host))navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{let dl=null;try{dl=window.claude?await window.claude.use('downloads'):null}catch(e){}
  if(!dl){$('b-print').hidden=false;$('b-print').textContent='Imprimir etiquetas selecionadas';$('p-note').textContent='Marque as etiquetas que quer imprimir. Abre uma nova aba pronta para imprimir em folha A4 (4 etiquetas por folha).';$('b-print').onclick=()=>{const u=URL.createObjectURL(new Blob([printDoc()],{type:'text/html'}));const w=window.open(u,'_blank');if(!w)$('p-note').textContent='O navegador bloqueou a nova aba. Permita pop-ups para este site e tente de novo.'};return}

@@ -1,4 +1,6 @@
-# Lubrificação PB1
+# LubriScan
+
+App de lubrificação da PB1 (nome provisório).
 
 App web (funciona offline) com as informações de lubrificação dos equipamentos, acessado pelos QR codes instalados na área.
 
