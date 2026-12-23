@@ -203,8 +203,10 @@ $('b-an').onclick=()=>{location.hash='anomalia-'+(sel?sel.k:e.h)};chipsUI()}
 function form(e,sel){cur=e;$('f-tag').textContent=e.tag+' · '+e.nome;$('f-sub').innerHTML=`<option value="${esc(e.tag)}">Equipamento em geral</option>`+e.subs.map(d=>`<option value="${esc(d.k)}" ${sel===d?'selected':''}>${esc(d.nome)}</option>`).join('');try{$('f-nome').value=localStorage.getItem(KEY+'-nome')||''}catch(x){}}
 function anoms(){const a=load().length?load():mem;$('anlist').innerHTML=a.length?a.slice().reverse().map(x=>`<div class="an"><span class="pill ${x.pri==='alta'?'alta':''}">Urgência ${esc(x.pri)}</span> <span class="tag">${esc(x.data)}</span><h3 style="margin:6px 0 2px">${esc(x.tipo)}</h3><div class="tag">${esc(x.sub)} · ${esc(x.eq)}</div><p style="margin:6px 0">${esc(x.desc)}</p><small class="note">Registrado por ${esc(x.nome)} (${esc(x.equipe)})</small>${x.foto?`<img alt="Foto da anomalia" src="${esc(x.foto)}">`:''}</div>`).join(''):'<p>Nenhuma anomalia registrada ainda. Abra um equipamento e toque em "Registrar anomalia".</p>'}
 function chipsUI(){const c=$('chips');if(!c)return;const L=$('ca-l'),R=$('ca-r');
- const st=()=>{L.disabled=c.scrollLeft<4;R.disabled=c.scrollLeft+c.clientWidth>=c.scrollWidth-4;L.hidden=R.hidden=c.scrollWidth<=c.clientWidth+4};
- L.onclick=()=>c.scrollBy({left:-c.clientWidth*.8,behavior:'smooth'});R.onclick=()=>c.scrollBy({left:c.clientWidth*.8,behavior:'smooth'});
+ const st=()=>{L.hidden=R.hidden=c.scrollWidth<=c.clientWidth+4};
+ const atS=()=>c.scrollLeft<4,atE=()=>c.scrollLeft+c.clientWidth>=c.scrollWidth-4;
+ L.onclick=()=>atS()?c.scrollTo({left:c.scrollWidth,behavior:'smooth'}):c.scrollBy({left:-c.clientWidth*.8,behavior:'smooth'});
+ R.onclick=()=>atE()?c.scrollTo({left:0,behavior:'smooth'}):c.scrollBy({left:c.clientWidth*.8,behavior:'smooth'});
  c.addEventListener('scroll',st,{passive:true});addEventListener('resize',st);
  c.addEventListener('wheel',ev=>{if(Math.abs(ev.deltaY)>Math.abs(ev.deltaX)&&c.scrollWidth>c.clientWidth){c.scrollLeft+=ev.deltaY;ev.preventDefault()}},{passive:false});
  let dn=null,moved=false;c.addEventListener('pointerdown',ev=>{if(ev.pointerType!=='mouse')return;dn={x:ev.clientX,l:c.scrollLeft};moved=false});

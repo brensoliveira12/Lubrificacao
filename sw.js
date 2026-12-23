@@ -1,5 +1,5 @@
 // Lubrificação PB1 - funciona offline. Mude VERSAO a cada atualização.
-const VERSAO='lub-20261223174649';
+const VERSAO='lub-20261223174732';
 const ARQ=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>c.addAll(ARQ)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSAO).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
